@@ -10,7 +10,11 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+<<<<<<< HEAD
 // import java.util.Collections;
+=======
+import java.util.Collections;
+>>>>>>> 5e00c1d10cfc540618f38a799c694eca111b2bd1
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -38,6 +42,7 @@ public class TransactionServiceImpl implements TransactionService {
     }
 
     @Override
+<<<<<<< HEAD
     public List<Transaction> getTransactionsByDateRange(
             LocalDate startDate,
             LocalDate endDate) {
@@ -57,6 +62,13 @@ public class TransactionServiceImpl implements TransactionService {
             endDate);
 }
 
+=======
+    public List<Transaction> getTransactionsByDateRange(LocalDate startDate, LocalDate endDate) {
+        // TODO: implement date range filtering
+        return Collections.emptyList();
+    }
+
+>>>>>>> 5e00c1d10cfc540618f38a799c694eca111b2bd1
     @Override
     public Transaction createTransaction(TransactionRequest request) {
         Transaction transaction = Transaction.builder()
@@ -80,9 +92,14 @@ public class TransactionServiceImpl implements TransactionService {
         LocalDate endOfMonth = startOfMonth.withDayOfMonth(startOfMonth.lengthOfMonth());
 
         return repository.findAll().stream()
+<<<<<<< HEAD
                 .filter(t ->
                    !t.getTransactionDate().isBefore(startOfMonth)
                 && !t.getTransactionDate().isAfter(endOfMonth))
+=======
+                .filter(t -> t.getTransactionDate().isAfter(startOfMonth)
+                        && !t.getTransactionDate().isAfter(endOfMonth))
+>>>>>>> 5e00c1d10cfc540618f38a799c694eca111b2bd1
                 .collect(Collectors.groupingBy(
                         Transaction::getCategory,
                         Collectors.reducing(BigDecimal.ZERO, Transaction::getAmount, BigDecimal::add)

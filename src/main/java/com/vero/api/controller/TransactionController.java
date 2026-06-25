@@ -61,6 +61,7 @@ public class TransactionController {
     }
 
     @PostMapping
+<<<<<<< HEAD
 public ResponseEntity<TransactionResponse> createTransaction(
         @Valid @RequestBody TransactionRequest request) {
 
@@ -70,6 +71,12 @@ public ResponseEntity<TransactionResponse> createTransaction(
             .status(HttpStatus.CREATED)
             .body(TransactionResponse.fromTransaction(created));
 }
+=======
+    public ResponseEntity<Transaction> createTransaction(@Valid @RequestBody TransactionRequest request) {
+        Transaction created = service.createTransaction(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+>>>>>>> 5e00c1d10cfc540618f38a799c694eca111b2bd1
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTransaction(@PathVariable Long id) {

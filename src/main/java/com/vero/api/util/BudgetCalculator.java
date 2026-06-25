@@ -7,7 +7,10 @@ import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+<<<<<<< HEAD
 import java.util.stream.Collectors;
+=======
+>>>>>>> 5e00c1d10cfc540618f38a799c694eca111b2bd1
 
 public final class BudgetCalculator {
 
@@ -25,6 +28,7 @@ public final class BudgetCalculator {
      * @param topN         the maximum number of categories to return; must be greater than zero
      * @return a map of Category to total spend, sorted descending by spend, limited to topN entries
      */
+<<<<<<< HEAD
 public static Map<Category, BigDecimal> getTopSpendingCategories(
         List<Transaction> transactions,
         int limit) {
@@ -46,4 +50,10 @@ public static Map<Category, BigDecimal> getTopSpendingCategories(
                     (a, b) -> a,
                     LinkedHashMap::new));
 }
+=======
+    public static Map<Category, BigDecimal> getTopSpendingCategories(List<Transaction> transactions, int topN) {
+        // TODO: implement
+        return new LinkedHashMap<>();
+    }
+>>>>>>> 5e00c1d10cfc540618f38a799c694eca111b2bd1
 }

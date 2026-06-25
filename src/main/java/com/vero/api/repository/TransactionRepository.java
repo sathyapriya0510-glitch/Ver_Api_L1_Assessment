@@ -3,6 +3,7 @@ package com.vero.api.repository;
 import com.vero.api.model.Category;
 import com.vero.api.model.Transaction;
 import org.springframework.data.jpa.repository.JpaRepository;
+<<<<<<< HEAD
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -34,3 +35,18 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
             int month
     );
 }
+=======
+
+import java.util.List;
+
+/**
+ * Data access layer for Transaction entities. Extends Spring Data JPA to provide
+ * standard CRUD operations and custom query methods.
+ */
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
+
+    List<Transaction> findByAccountId(Long accountId);
+
+    List<Transaction> findByCategory(Category category);
+}
+>>>>>>> 5e00c1d10cfc540618f38a799c694eca111b2bd1
